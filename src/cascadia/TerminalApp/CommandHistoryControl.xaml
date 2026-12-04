@@ -48,11 +48,20 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-                    <TextBlock x:Uid="CommandHistoryTitle"
-                               Text="Command history"
-                               FontSize="14"
-                               FontWeight="SemiBold"
-                               VerticalAlignment="Center" />
+                    <!-- Switches between the commands that were run and the
+                         directories they were run in. -->
+                    <ComboBox x:Name="ViewComboBox"
+                              MinWidth="0"
+                              Margin="0,0,4,0"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Center"
+                              AutomationProperties.Name="History view"
+                              SelectionChanged="_ViewChanged">
+                        <ComboBoxItem x:Uid="CommandHistoryViewCommands"
+                                      Content="Command history" />
+                        <ComboBoxItem x:Uid="CommandHistoryViewDirectories"
+                                      Content="Directory history" />
+                    </ComboBox>
 
                     <Button Grid.Column="1"
                             Width="32"
@@ -120,7 +129,8 @@
                               Checked="_GroupChanged"
                               Unchecked="_GroupChanged" />
 
-                    <Button Grid.Column="2"
+                    <Button x:Name="ExpandAllButton"
+                            Grid.Column="2"
                             Width="24"
                             Height="24"
                             Margin="2,0,0,0"
@@ -136,7 +146,8 @@
                                   Glyph="&#xE70D;" />
                     </Button>
 
-                    <Button Grid.Column="3"
+                    <Button x:Name="CollapseAllButton"
+                            Grid.Column="3"
                             Width="24"
                             Height="24"
                             Padding="0"

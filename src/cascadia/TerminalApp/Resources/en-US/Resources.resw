@@ -1009,14 +1009,29 @@ For all available options, run 'wt new-tab --help'.</value>
   <data name="CommandHistoryTitle.Text" xml:space="preserve">
     <value>Command History</value>
   </data>
+  <data name="CommandHistoryViewCommands.Content" xml:space="preserve">
+    <value>Command history</value>
+  </data>
+  <data name="CommandHistoryViewDirectories.Content" xml:space="preserve">
+    <value>Directory history</value>
+  </data>
   <data name="CommandHistoryEmpty.Text" xml:space="preserve">
     <value>No command history yet.</value>
+  </data>
+  <data name="CommandHistoryEmptyDirectories.Text" xml:space="preserve">
+    <value>No directories yet. Use cd to change directory.</value>
   </data>
   <data name="CommandHistoryNoMatches.Text" xml:space="preserve">
     <value>No matching commands</value>
   </data>
+  <data name="CommandHistoryNoMatchesDirectories.Text" xml:space="preserve">
+    <value>No matching directories</value>
+  </data>
   <data name="CommandHistorySearch.PlaceholderText" xml:space="preserve">
     <value>Search history</value>
+  </data>
+  <data name="CommandHistorySearchDirectories.PlaceholderText" xml:space="preserve">
+    <value>Search directories</value>
   </data>
   <data name="CommandHistoryHideDuplicates.Content" xml:space="preserve">
     <value>Duplicates</value>

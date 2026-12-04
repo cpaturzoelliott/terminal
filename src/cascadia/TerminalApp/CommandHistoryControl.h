@@ -26,6 +26,7 @@ namespace winrt::TerminalApp::implementation
         void _SearchTextChanged(const Windows::Foundation::IInspectable& sender, const Windows::UI::Xaml::Controls::TextChangedEventArgs& eventArgs);
         void _FilterChanged(const Windows::Foundation::IInspectable& sender, const Windows::UI::Xaml::RoutedEventArgs& eventArgs);
         void _SortChanged(const Windows::Foundation::IInspectable& sender, const Windows::UI::Xaml::Controls::SelectionChangedEventArgs& eventArgs);
+        void _ViewChanged(const Windows::Foundation::IInspectable& sender, const Windows::UI::Xaml::Controls::SelectionChangedEventArgs& eventArgs);
         void _GroupChanged(const Windows::Foundation::IInspectable& sender, const Windows::UI::Xaml::RoutedEventArgs& eventArgs);
         void _ExpandAllClick(const Windows::Foundation::IInspectable& sender, const Windows::UI::Xaml::RoutedEventArgs& eventArgs);
         void _CollapseAllClick(const Windows::Foundation::IInspectable& sender, const Windows::UI::Xaml::RoutedEventArgs& eventArgs);
@@ -44,7 +45,9 @@ namespace winrt::TerminalApp::implementation
         void _SaveState();
         void _SetOpen(bool open);
         void _ForgetInserted();
+        void _UpdateModeChrome();
         void _Refresh();
+        void _RebuildDirectories(std::wstring_view baseDirectory, std::wstring_view shellCommandline);
         void _ApplyFilter();
         void _SetEntryHover(const Windows::Foundation::IInspectable& sender, double opacity);
         void _RefreshTimerTick(const Windows::Foundation::IInspectable& sender, const Windows::Foundation::IInspectable& args);
@@ -64,9 +67,20 @@ namespace winrt::TerminalApp::implementation
         };
         std::vector<HistoryRow> _rows;
 
-        // Commands the user removed from the list, and the groups they closed.
-        // Commands are keyed by their dedupe key (lower case, no outer spaces).
+        // A directory from the command history, and the command that goes
+        // there. _directories is newest first, like _commands.
+        struct DirectoryEntry
+        {
+            winrt::hstring Path;
+            winrt::hstring Command;
+        };
+        std::vector<DirectoryEntry> _directories;
+
+        // Commands and directories the user removed from the list, and the
+        // groups they closed. Commands are keyed by their dedupe key (lower
+        // case, no outer spaces).
         std::unordered_set<std::wstring> _hiddenCommands;
+        std::unordered_set<std::wstring> _hiddenDirectories;
         std::unordered_set<std::wstring> _collapsedGroups;
         // The groups in the current view, so that they can all be collapsed.
         std::unordered_set<std::wstring> _visibleGroups;
@@ -83,6 +97,12 @@ namespace winrt::TerminalApp::implementation
         uint32_t _resizePointerId{ 0 };
         double _resizeStartWidth{ 0 };
         double _resizeStartX{ 0 };
+
+        // True while the list shows directories instead of commands.
+        bool _showDirectories{ false };
+        // The directory that relative paths were last resolved against, so that
+        // the directory list only has to be rebuilt when it changes.
+        std::wstring _directoryBase;
 
         // Cache for the shell's persisted history file.
         std::wstring _historyPath;
